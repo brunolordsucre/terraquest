@@ -1,0 +1,80 @@
+/* TerraQuest offline worker (generated at build time) */
+const VERSION = '472a92c164';
+const SHELL = 'tq-shell-' + VERSION;
+const AUDIO = 'tq-audio-v1';
+const PRECACHE = ["./","assets/index-BykI4l9l.css","assets/index-D29YLaL7.js","assets/inter-latin-wght-normal-Dx4kXJAl.woff2","assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2","data/countries-110m.json","favicon.svg","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","img/archive/alaska-warrant.jpg","img/archive/antofagasta-1879.jpg","img/archive/brazza.jpg","img/archive/lateran-1929.jpg","img/archive/porta-pia.jpg","img/archive/seward.jpg","img/archive/tordesillas.jpg","img/cover-cities.webp","img/cover-countries.webp","img/cover-empires.webp","img/cover-geography.webp","img/cover-modern.webp","img/cover-rich.webp","img/hero.webp","img/lesson-alaska.jpg","img/lesson-brazil.jpg","img/lesson-chile.jpg","img/lesson-congos.jpg","img/lesson-vatican.jpg","img/owl.webp","manifest.webmanifest"];
+const scope = self.registration.scope;
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(PRECACHE.map((u) => new URL(u, scope).href))).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('tq-shell-') && k !== SHELL).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+// Audio elements ask for byte ranges; serve them from the full cached file.
+async function rangeResponse(req, res) {
+  const range = req.headers.get('range');
+  if (!range) return res;
+  const buf = await res.arrayBuffer();
+  const m = /bytes=(\d*)-(\d*)/.exec(range);
+  const start = m && m[1] ? Number(m[1]) : 0;
+  const end = m && m[2] ? Math.min(Number(m[2]), buf.byteLength - 1) : buf.byteLength - 1;
+  return new Response(buf.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      'Content-Type': res.headers.get('Content-Type') || 'audio/mpeg',
+      'Content-Range': 'bytes ' + start + '-' + end + '/' + buf.byteLength,
+      'Content-Length': String(end - start + 1),
+      'Accept-Ranges': 'bytes',
+    },
+  });
+}
+
+async function audio(req) {
+  const cache = await caches.open(AUDIO);
+  const url = req.url.split('#')[0];
+  let res = await cache.match(url);
+  if (!res) {
+    const full = await fetch(url);
+    if (!full.ok) return full;
+    await cache.put(url, full.clone());
+    res = full;
+  }
+  return rangeResponse(req, res.clone());
+}
+
+async function page(req) {
+  try {
+    const res = await fetch(req);
+    if (res.ok) return res;
+    throw new Error('bad status');
+  } catch {
+    const cache = await caches.open(SHELL);
+    return (await cache.match(new URL('./', scope).href)) || Response.error();
+  }
+}
+
+async function asset(req) {
+  const cache = await caches.open(SHELL);
+  const hit = await cache.match(req, { ignoreSearch: true });
+  if (hit) return hit;
+  const res = await fetch(req);
+  if (res.ok && res.type === 'basic') cache.put(req, res.clone());
+  return res;
+}
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin || !req.url.startsWith(scope)) return;
+  if (req.mode === 'navigate') e.respondWith(page(req));
+  else if (url.pathname.includes('/audio/')) e.respondWith(audio(req));
+  else e.respondWith(asset(req));
+});
