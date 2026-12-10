@@ -52,11 +52,15 @@ async function audio(req) {
 async function page(req) {
   try {
     const res = await fetch(req);
-    if (res.ok) return res;
+    // Let the browser follow server redirects (e.g. /review -> /review/) itself.
+    if (res.ok || res.type === 'opaqueredirect' || (res.status >= 300 && res.status < 400)) return res;
     throw new Error('bad status');
   } catch {
     const cache = await caches.open(SHELL);
-    return (await cache.match(new URL('./', scope).href)) || Response.error();
+    const shell = await cache.match(new URL('./', scope).href);
+    if (!shell) return Response.error();
+    // Fresh response so the document is not tied to the cached entry's URL.
+    return new Response(await shell.blob(), { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   }
 }
 
