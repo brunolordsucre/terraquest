@@ -1,12 +1,13 @@
 /* TerraQuest offline worker (generated at build time) */
-const VERSION = '885f6ddfa8';
+const VERSION = 'bed3be9fe8';
 const SHELL = 'tq-shell-' + VERSION;
 const AUDIO = 'tq-audio-v1';
-const PRECACHE = ["./","assets/index-Bube5wGq.css","assets/index-v7u7JIoo.js","assets/inter-latin-wght-normal-Dx4kXJAl.woff2","assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2","data/countries-110m.json","favicon.svg","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","img/archive/alaska-warrant.jpg","img/archive/antofagasta-1879.jpg","img/archive/brazza.jpg","img/archive/lateran-1929.jpg","img/archive/porta-pia.jpg","img/archive/seward.jpg","img/archive/tordesillas.jpg","img/artifacts/alaska.webp","img/artifacts/brazil.webp","img/artifacts/chile.webp","img/artifacts/congos.webp","img/artifacts/vatican.webp","img/cover/ancient-egypt.webp","img/cover/brasilia.webp","img/cover/canals.webp","img/cover/climate.webp","img/cover/dubai.webp","img/cover/globalization.webp","img/cover/how-did-canadas-borders-take-shape.webp","img/cover/how-did-indonesia-become-one-country.webp","img/cover/independence-movements.webp","img/cover/industrialization.webp","img/cover/japan.webp","img/cover/las-vegas.webp","img/cover/mexico-city.webp","img/cover/mountains.webp","img/cover/natural-resources.webp","img/cover/norway.webp","img/cover/oceans.webp","img/cover/rivers.webp","img/cover/singapore.webp","img/cover/south-korea.webp","img/cover/switzerland.webp","img/cover/the-aztec-empire.webp","img/cover/the-british-empire.webp","img/cover/the-byzantine-empire.webp","img/cover/the-cold-war.webp","img/cover/the-inca-empire.webp","img/cover/the-mongol-empire.webp","img/cover/the-ottoman-empire.webp","img/cover/the-persian-empire.webp","img/cover/the-portuguese-empire.webp","img/cover/the-roman-empire.webp","img/cover/trade-routes.webp","img/cover/venice.webp","img/cover/why-does-africa-have-so-many-straight-borders.webp","img/cover/why-is-india-divided-from-pakistan.webp","img/cover/why-is-portugal-a-separate-country-from-spain.webp","img/cover-cities.webp","img/cover-countries.webp","img/cover-empires.webp","img/cover-geography.webp","img/cover-modern.webp","img/cover-rich.webp","img/hero.webp","img/lesson-alaska.jpg","img/lesson-brazil.jpg","img/lesson-chile.jpg","img/lesson-congos.jpg","img/lesson-vatican.jpg","img/owl.webp","img/scene-alaska.webp","img/scene-brazil.webp","img/scene-chile.webp","img/scene-congos.webp","img/scene-vatican.webp","img/story/ancient-egypt.webp","img/story/brasilia.webp","img/story/dubai.webp","img/story/how-did-canadas-borders-take-shape.webp","img/story/how-did-indonesia-become-one-country.webp","img/story/industrialization.webp","img/story/japan.webp","img/story/las-vegas.webp","img/story/mexico-city.webp","img/story/norway.webp","img/story/singapore.webp","img/story/south-korea.webp","img/story/switzerland.webp","img/story/the-aztec-empire.webp","img/story/the-byzantine-empire.webp","img/story/the-inca-empire.webp","img/story/the-mongol-empire.webp","img/story/the-ottoman-empire.webp","img/story/the-persian-empire.webp","img/story/the-portuguese-empire.webp","img/story/the-roman-empire.webp","img/story/trade-routes.webp","img/story/venice.webp","img/story/why-does-africa-have-so-many-straight-borders.webp","img/story/why-is-india-divided-from-pakistan.webp","img/story/why-is-portugal-a-separate-country-from-spain.webp","img/story/world.webp","img/story-alaska.webp","img/story-brazil.webp","img/story-chile.webp","img/story-congos.webp","img/story-vatican.webp","img/world-1024.webp","img/world-4096.webp","manifest.webmanifest"];
+const MEDIA = 'tq-media-v1';
+const PRECACHE = ["./","pt/","assets/App-3bDRIzMQ.js","assets/AppBar-9VKCpKl3.js","assets/ComingNext-DIP1Tbuw.js","assets/Daily-BdRNPAwW.js","assets/DailyQuestion-lxlVMKXq.js","assets/Explore-1s7seOUm.js","assets/Landing-CQCQGpzW.js","assets/LangSwitch-yrT5FPxE.js","assets/Lesson-DEfNowMz.js","assets/LessonPlayer-Ca3qkD_F.js","assets/Logo-Ruu_lE9W.js","assets/Onboarding-B0xXxR2O.js","assets/Passport-DU7y1ZRX.js","assets/QuestionStep-C6ENXsnv.js","assets/RegionMap-thjVKn00.js","assets/Review-RTzWKLKJ.js","assets/Stamp-B3xsNDv8.js","assets/Steps-BNoAUeWS.js","assets/TordesillasMap-CoaHFUq_.js","assets/arrow-left-133ueZPh.js","assets/book-open-B9gdoZ8m.js","assets/brain-BMqOemWC.js","assets/clock-CZG9nwPp.js","assets/collections-CsIphX6y.js","assets/compass-BVb_nDHl.js","assets/crown-CFZtLOx9.js","assets/download-BKIKuzwL.js","assets/fx-7WtA9rxB.js","assets/gamification-MCaVyDXe.js","assets/index-BqDZ1Xx5.js","assets/index-CfM07Pr0.css","assets/inter-latin-wght-normal-Dx4kXJAl.woff2","assets/lightbulb-CaqCi5p3.js","assets/lock-DzHI3zVX.js","assets/narration-DxqzUtKI.js","assets/passport-CGW0kiA7.js","assets/play-zMKh4aHX.js","assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2","assets/pt-DyBZw8ks.js","assets/rotate-ccw-BJpdBl5b.js","assets/satellite-DpRMrm6g.js","assets/sfx-BYOK0BxW.js","assets/store-BSc4ooBK.js","assets/use-spring-Bhw7O0Bb.js","assets/x-CI3ZRMOt.js","assets/zap-DfWcgRKX.js","content/en/daily.json","content/pt/daily.json","data/countries-110m.json","favicon.svg","icons/icon-192.png","img/owl.webp","img/world-1024.webp","manifest.webmanifest"];
 const scope = self.registration.scope;
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(PRECACHE.map((u) => new URL(u, scope).href))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(PRECACHE.map((u) => new Request(new URL(u, scope).href, { cache: 'no-cache' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -57,20 +58,43 @@ async function page(req) {
     throw new Error('bad status');
   } catch {
     const cache = await caches.open(SHELL);
-    const shell = await cache.match(new URL('./', scope).href);
+    const shell = await cache.match(new URL(req.url.startsWith(scope + 'pt/') ? 'pt/' : './', scope).href);
     if (!shell) return Response.error();
     // Fresh response so the document is not tied to the cached entry's URL.
     return new Response(await shell.blob(), { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   }
 }
 
+// App files never change under the same name; anything stored up front is served from there.
 async function asset(req) {
-  const cache = await caches.open(SHELL);
-  const hit = await cache.match(req, { ignoreSearch: true });
+  const hit = await (await caches.open(SHELL)).match(req);
   if (hit) return hit;
-  const res = await fetch(req);
-  if (res.ok && res.type === 'basic') cache.put(req, res.clone());
-  return res;
+  return fetch(req);
+}
+// Lesson texts: newest first, the stored copy when offline.
+async function content(req) {
+  const cache = await caches.open(MEDIA);
+  try {
+    const res = await fetch(req);
+    if (res.ok) await cache.put(req, res.clone());
+    return res;
+  } catch (e) {
+    const hit = (await cache.match(req)) || (await (await caches.open(SHELL)).match(req));
+    if (hit) return hit;
+    throw e;
+  }
+}
+// Pictures: stored copy at once, refreshed in the background.
+async function image(e) {
+  const cache = await caches.open(MEDIA);
+  const hit = (await cache.match(e.request)) || (await (await caches.open(SHELL)).match(e.request));
+  const fresh = fetch(e.request).then((res) => {
+    if (res.ok && res.type === 'basic') cache.put(e.request, res.clone());
+    return res;
+  });
+  if (!hit) return fresh;
+  e.waitUntil(fresh.catch(() => {}));
+  return hit;
 }
 
 self.addEventListener('fetch', (e) => {
@@ -80,5 +104,7 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin || !req.url.startsWith(scope)) return;
   if (req.mode === 'navigate') e.respondWith(page(req));
   else if (url.pathname.includes('/audio/')) e.respondWith(audio(req));
+  else if (url.pathname.includes('/content/')) e.respondWith(content(req));
+  else if (url.pathname.includes('/img/')) e.respondWith(image(e));
   else e.respondWith(asset(req));
 });
